@@ -120,7 +120,55 @@
       .responsive-table .plan-name::before { color: rgba(255,255,255,0.7); }
     }
 
-    /* ===== HERO / CALCULATOR ===== */
+    /* ===== SITE NAV ===== */
+    .site-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .site-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: var(--space-4);
+    }
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .site-brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+    }
+    .site-brand-accent { color: var(--accent); }
+    .site-nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+    }
+    .site-nav-links a {
+      color: var(--ink-muted);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .site-nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .site-nav-cta { white-space: nowrap; }
+
+    @media (max-width: 768px) {
+      .site-nav-links { display: none; }
+    }
     .hero {
       padding: var(--space-10) 0 var(--space-8);
       border-bottom: 1px solid var(--border);
@@ -220,13 +268,13 @@
     .calc-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; margin-bottom: var(--space-4); }
     .calc-field { flex: 1; min-width: 140px; }
     .calc-field.full-width { flex-basis: 100%; }
-    .calc-field label { display: block; margin-bottom: var(--space-2); }
+    .calc-field label { display: block; margin-bottom: var(--space-1); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.03em; color: var(--ink-muted); }
     .calc-field select, .calc-field input {
       width: 100%;
-      padding: var(--space-3) var(--space-4);
+      padding: var(--space-2) var(--space-3);
       font-family: inherit;
-      font-size: 1rem;
-      line-height: 1.4;
+      font-size: 0.9375rem;
+      line-height: 1.3;
       color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--border);
@@ -263,6 +311,7 @@
     .btn:hover { background: #009988; }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-sm { padding: var(--space-2) var(--space-4); font-size: 0.875rem; }
     .btn-secondary {
       background: transparent;
       color: var(--accent);
@@ -271,22 +320,27 @@
     .btn-secondary:hover { background: var(--accent-soft); }
 
     .calc-result {
-      margin-top: var(--space-6);
-      padding: var(--space-5);
+      margin-top: var(--space-4);
+      padding: var(--space-4);
       background: var(--accent-soft);
       border: 1px solid var(--accent);
       border-radius: var(--radius);
       display: none;
     }
-    .calc-result.visible { display: block; animation: countUp 0.6s ease-out; }
-    @keyframes countUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .calc-result-row { display: flex; flex-wrap: wrap; gap: var(--space-6); justify-content: space-between; align-items: baseline; }
-    .calc-result-item { display: flex; flex-direction: column; gap: var(--space-1); }
-    .calc-result-label { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
-    .calc-result-value { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.1; }
+    .calc-result.visible { display: block; animation: countUp 0.35s ease-out; }
+    @keyframes countUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .calc-result-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-3); align-items: baseline; }
+    .calc-result-row + .calc-result-row { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--accent); }
+    .calc-result-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .calc-result-label { font-size: 0.6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+    .calc-result-value { font-size: 1.125rem; font-weight: 700; line-height: 1.2; }
     .calc-result-value.annual { color: var(--accent); }
-    .calc-result-value.monthly { color: var(--ink); font-size: 1.125rem; }
+    .calc-result-value.monthly { color: var(--ink); }
     .calc-result-value.warn { color: var(--warn); }
+
+    .hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+    .hero-cta .btn { padding: var(--space-3) var(--space-5); font-size: 0.9375rem; text-decoration: none; }
+    .hero-cta .btn:hover { text-decoration: none; }
 
     /* ===== COMPARISON TABLE ===== */
     .section { padding: var(--space-10) 0; border-bottom: 1px solid var(--border); }
@@ -370,6 +424,31 @@
   </style>
 </head>
 <body>
+<header class="site-nav" role="banner">
+    <div class="container site-nav-inner">
+      <a href="index.html" class="site-brand">
+        <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width: 28px; height: 28px;">
+      <rect width="64" height="64" rx="14" fill="#0B1220"/>
+      <circle cx="32" cy="32" r="14" stroke="#00B4A0" stroke-width="4" stroke-dasharray="6 4"/>
+      <circle cx="32" cy="22" r="4" fill="#00B4A0"/>
+      <circle cx="22" cy="40" r="4" fill="#FFFFFF"/>
+      <circle cx="42" cy="40" r="4" fill="#FFFFFF"/>
+      <path d="M32 26V32M32 32L24 38M32 32L40 38" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+        <span class="site-brand-text">Your <span class="site-brand-accent">Network Team</span></span>
+      </a>
+      <nav class="site-nav-links" aria-label="Main navigation">
+        <a href="index.html">Calculator</a>
+        <a href="comparison.html">Comparison</a>
+        <a href="process.html">Process</a>
+        <a href="services.html">Services</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="contact.html" class="btn btn-sm site-nav-cta">Free audit</a>
+    </div>
+  </header>
+
   <header class="hero" role="banner">
     <div class="hero-nodes" aria-hidden="true">
       <span class="hero-node"></span>
@@ -388,6 +467,10 @@
             <li>Defender: Defederation service — $300 flat</li>
           </ul>
           <p class="hero-note">Prices per user, per year, annual commitment. GoDaddy figures reflect US promotional and renewal rates.</p>
+          <div class="hero-cta">
+            <a href="contact.html" class="btn btn-primary btn-sm">Contact now</a>
+            <a href="contact.html#estimate" class="btn btn-secondary btn-sm">Free audit</a>
+          </div>
         </div>
 
         <div class="hero-panel">

@@ -3,80 +3,461 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="LDC Support's 5-step GoDaddy defederation workflow — controlled execution with zero licensing gaps and smooth employee transition.">
-  <title>5-Step Process — LDC Support</title>
+  <title>5-Step Process — Your Network Team</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    /* ===== TOKENS ===== */
+    :root {
+      --ink: #0B1220;
+      --ink-muted: #4A5568;
+      --surface: #FFFFFF;
+      --surface-alt: #F7FAFC;
+      --accent: #00B4A0;
+      --accent-soft: #E6FCF8;
+      --warn: #D97706;
+      --warn-soft: #FEF3C7;
+      --border: #E2E8F0;
+      --focus: #00B4A0;
+      --font: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --max-width: 76rem;
+      --calc-width: 60ch;
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+      --space-8: 3rem;
+      --space-10: 4rem;
+      --radius: 4px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #F7FAFC;
+        --ink-muted: #A0AEC0;
+        --surface: #1A202C;
+        --surface-alt: #2D3748;
+        --accent: #00D4BE;
+        --accent-soft: #064E4A;
+        --warn: #F6AD55;
+        --warn-soft: #744210;
+        --border: #4A5568;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--surface);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .display {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .body { font-size: 1rem; font-weight: 400; line-height: 1.6; color: var(--ink); }
+    .body-sm { font-size: 0.875rem; line-height: 1.5; color: var(--ink-muted); }
+    .mono { font-family: 'IBM Plex Sans', monospace; font-weight: 500; line-height: 1.4; letter-spacing: 0.01em; }
+    .price { font-size: 1.125rem; font-weight: 600; }
+    .savings-result {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+    .label { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
+
+    /* ===== LAYOUT ===== */
+    .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-4); }
+    .calc-container { max-width: var(--calc-width); }
+
+    /* ===== RESPONSIVE TABLES ===== */
+    @media (max-width: 640px) {
+      .responsive-table thead { display: none; }
+      .responsive-table tr { display: block; margin-bottom: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-alt); }
+      .responsive-table td { display: flex; justify-content: space-between; align-items: center; text-align: right; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
+      .responsive-table td:last-child { border-bottom: none; }
+      .responsive-table td::before { content: attr(data-label); font-weight: 600; text-align: left; font-size: 0.75rem; text-transform: uppercase; color: var(--ink-muted); margin-right: var(--space-4); }
+      .responsive-table .plan-name { background: var(--ink); color: var(--surface); font-weight: 700; font-size: 1rem; }
+      .responsive-table .plan-name::before { color: rgba(255,255,255,0.7); }
+    }
+
+    /* ===== SITE NAV ===== */
+    .site-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .site-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: var(--space-4);
+    }
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .site-brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+    }
+    .site-brand-accent { color: var(--accent); }
+    .site-nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+    }
+    .site-nav-links a {
+      color: var(--ink-muted);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .site-nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .site-nav-cta { white-space: nowrap; }
+
+    @media (max-width: 768px) {
+      .site-nav-links { display: none; }
+    }
+    .hero {
+      padding: var(--space-10) 0 var(--space-8);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(160deg, var(--surface) 0%, var(--surface-alt) 100%),
+        radial-gradient(circle at 15% 20%, rgba(0, 180, 160, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0, 180, 160, 0.08) 0%, transparent 50%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 72%);
+      opacity: 0.45;
+      animation: gridShift 20s linear infinite;
+    }
+    @keyframes gridShift {
+      0% { background-position: 0 0; }
+      100% { background-position: 128px 128px; }
+    }
+
+    .hero-nodes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .hero-node {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0, 180, 160, 0.06);
+      border: 1px solid rgba(0, 180, 160, 0.14);
+      animation: floatNode 14s ease-in-out infinite;
+    }
+    .hero-node:nth-child(1) { width: 260px; height: 260px; top: -60px; left: -60px; animation-delay: 0s; }
+    .hero-node:nth-child(2) { width: 180px; height: 180px; top: 15%; right: 8%; animation-delay: -5s; }
+    .hero-node:nth-child(3) { width: 320px; height: 320px; bottom: -100px; left: 40%; animation-delay: -10s; }
+    .hero-node:nth-child(4) { width: 140px; height: 140px; bottom: 20%; right: -40px; animation-delay: -12s; }
+    @keyframes floatNode {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+      33% { transform: translate(24px, -18px) scale(1.06); opacity: 0.85; }
+      66% { transform: translate(-16px, 14px) scale(0.94); opacity: 0.5; }
+    }
+
+    .hero > .container { position: relative; z-index: 1; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .hero-copy { padding-top: var(--space-2); }
+    .hero-copy .display { margin-bottom: var(--space-4); }
+    .hero-subtext { max-width: 42ch; color: var(--ink-muted); margin-bottom: var(--space-5); }
+
+    .hero-points { list-style: none; display: grid; gap: var(--space-2); margin-bottom: var(--space-5); }
+    .hero-points li {
+      display: flex;
+      gap: var(--space-3);
+      align-items: baseline;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+    .hero-points li::before {
+      content: "";
+      flex: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+    .hero-note { font-size: 0.8125rem; color: var(--ink-muted); }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+      .hero-subtext { max-width: none; }
+      .hero-copy { padding-top: 0; }
+    }
+
+    .calculator {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-6);
+    }
+    .calc-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; margin-bottom: var(--space-4); }
+    .calc-field { flex: 1; min-width: 140px; }
+    .calc-field.full-width { flex-basis: 100%; }
+    .calc-field label { display: block; margin-bottom: var(--space-1); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.03em; color: var(--ink-muted); }
+    .calc-field select, .calc-field input {
+      width: 100%;
+      padding: var(--space-2) var(--space-3);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .calc-field select:hover, .calc-field input:hover { border-color: #B2BCC8; }
+    .calc-field select:focus, .calc-field input:focus {
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .calc-field select { cursor: pointer; }
+    .calc-field input[type="number"] { -moz-appearance: textfield; }
+    .calc-field input[type="number"]::-webkit-outer-spin-button,
+    .calc-field input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-6);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--surface);
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.05s;
+    }
+    .btn:hover { background: #009988; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-sm { padding: var(--space-2) var(--space-4); font-size: 0.875rem; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .btn-secondary:hover { background: var(--accent-soft); }
+
+    .calc-result {
+      margin-top: var(--space-4);
+      padding: var(--space-4);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      display: none;
+    }
+    .calc-result.visible { display: block; animation: countUp 0.35s ease-out; }
+    @keyframes countUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .calc-result-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-3); align-items: baseline; }
+    .calc-result-row + .calc-result-row { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--accent); }
+    .calc-result-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .calc-result-label { font-size: 0.6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+    .calc-result-value { font-size: 1.125rem; font-weight: 700; line-height: 1.2; }
+    .calc-result-value.annual { color: var(--accent); }
+    .calc-result-value.monthly { color: var(--ink); }
+    .calc-result-value.warn { color: var(--warn); }
+
+    .hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+    .hero-cta .btn { padding: var(--space-3) var(--space-5); font-size: 0.9375rem; text-decoration: none; }
+    .hero-cta .btn:hover { text-decoration: none; }
+
+    /* ===== COMPARISON TABLE ===== */
+    .section { padding: var(--space-10) 0; border-bottom: 1px solid var(--border); }
+    .section:last-of-type { border-bottom: none; }
+    .section-header { margin-bottom: var(--space-6); }
+    .section-header p { color: var(--ink-muted); max-width: 55ch; }
+
+    .table-wrapper { overflow-x: auto; }
+    .comparison-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+    .comparison-table th,
+    .comparison-table td {
+      padding: var(--space-3) var(--space-4);
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: normal;
+    }
+    .comparison-table thead th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .comparison-table tbody tr:nth-child(even) { background: var(--surface-alt); }
+    .comparison-table tbody tr:hover { background: #EDF2F7; }
+    @media (prefers-color-scheme: dark) {
+      .comparison-table tbody tr:hover { background: #2D3748; }
+    }
+    .comparison-table .plan-name { font-weight: 500; white-space: nowrap; }
+    .comparison-table .price-cell { font-family: inherit; font-weight: 500; white-space: nowrap; }
+    .comparison-table .price-godaddy-y1 { color: var(--warn); }
+    .comparison-table .price-godaddy-renew { color: var(--warn); font-weight: 600; }
+    .comparison-table .price-microsoft { color: var(--accent); font-weight: 600; }
+    .comparison-table .savings-cell { color: var(--accent); font-weight: 600; }
+    .comparison-table .badge {
+      display: inline-block;
+      padding: var(--space-1) var(--space-2);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-save { background: var(--accent-soft); color: var(--accent); }
+
+    .table-footnote { margin-top: var(--space-4); font-size: 0.8125rem; color: var(--ink-muted); }
+
+    /* ===== DEFEDERATION PROCESS ===== */
+    .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6); }
+    .process-step { padding: var(--space-6); background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius); }
+    .process-step-number {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--surface);
+      background: var(--accent);
+      border-radius: var(--radius);
+      margin-bottom: var(--space-4);
+    }
+    .process-step h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: var(--space-2); }
+    .process-step p { color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.6; }
+
+    /* ===== FAQ ===== */
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-6); }
+    .faq-item { padding: var(--space-5); background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius); }
+    .faq-item dt { font-weight: 600; margin-bottom: var(--space-2); }
+    .faq-item dd { color: var(--ink-muted); line-height: 1.6; font-size: 0.9375rem; }
+
+    /* ===== FOOTER ===== */
+    .footer { padding: var(--space-8) 0; color: var(--ink-muted); font-size: 0.8125rem; line-height: 1.6; }
+    .footer a { color: var(--ink-muted); }
+    .footer a:hover { color: var(--accent); }
+    .sources-list { list-style: none; margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .sources-list a { text-decoration: underline; }
+
+    /* ===== UTILITY ===== */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  
+  </style>
 </head>
 <body>
-
-  <!-- Top Utility Header -->
-  <header class="navbar" role="banner">
-    <div class="container navbar-inner">
-      <div class="flex items-center gap-4 min-w-0">
-        <a href="index.html" class="navbar-brand" aria-label="LDC Support Home">
-          <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A"/>
-            <path d="M32 10L49 17.5V30.5C49 42.3 41.7 52.3 32 55.6C22.3 52.3 15 42.3 15 30.5V17.5L32 10Z" fill="#0067B8"/>
-            <rect x="22.5" y="22.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
-            <rect x="33.5" y="20.5" width="8.5" height="8.5" rx="2" fill="#10B981"/>
-            <rect x="22.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF" fill-opacity="0.88"/>
-            <rect x="33.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
-            <circle cx="46.5" cy="15.5" r="3" fill="#10B981"/>
-          </svg>
-          <span>LDC <span class="text-ms-blue">Support</span></span>
-        </a>
-        <span class="navbar-divider" aria-hidden="true"></span>
-        <a href="index.html#overview" class="hidden md:inline-block text-sm font-semibold text-ms-ink hover:text-ms-blue transition-colors whitespace-nowrap">
-          GoDaddy Microsoft 365 Defederation
-        </a>
-      </div>
-
-      <div class="navbar-utility flex items-center gap-3 sm:gap-5 shrink-0">
-        <span class="navbar-badge hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-ms-muted">
-          <span class="dot" aria-hidden="true"></span>
-          US SMB Cloud Practice • 10+ Yrs Experience
-        </span>
-
-        <a href="comparison.html#estimator" class="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ms-ink hover:text-ms-blue px-3 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">
-          <span data-lucide="calculator" class="w-4 h-4 text-ms-blue"></span>
-          <span>Savings Estimator</span>
-        </a>
-
-        <button onclick="selectServiceAndScroll('GoDaddy Microsoft 365 — Want to Defederate')" class="btn btn-primary btn-sm inline-flex items-center gap-1.5">
-          <span>Check Eligibility</span>
-        </button>
-      </div>
+<header class="site-nav" role="banner">
+    <div class="container site-nav-inner">
+      <a href="index.html" class="site-brand">
+        <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width: 28px; height: 28px;">
+      <rect width="64" height="64" rx="14" fill="#0B1220"/>
+      <circle cx="32" cy="32" r="14" stroke="#00B4A0" stroke-width="4" stroke-dasharray="6 4"/>
+      <circle cx="32" cy="22" r="4" fill="#00B4A0"/>
+      <circle cx="22" cy="40" r="4" fill="#FFFFFF"/>
+      <circle cx="42" cy="40" r="4" fill="#FFFFFF"/>
+      <path d="M32 26V32M32 32L24 38M32 32L40 38" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+        <span class="site-brand-text">Your <span class="site-brand-accent">Network Team</span></span>
+      </a>
+      <nav class="site-nav-links" aria-label="Main navigation">
+        <a href="index.html">Calculator</a>
+        <a href="comparison.html">Comparison</a>
+        <a href="process.html">Process</a>
+        <a href="services.html">Services</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="contact.html" class="btn btn-sm site-nav-cta">Free audit</a>
     </div>
   </header>
 
-  <!-- Sticky Sub-navigation -->
-  <nav class="subnav" aria-label="Page sections">
-    <div class="container subnav-inner">
-      <div class="subnav-links no-scrollbar">
-        <a href="index.html#overview" data-spy="overview" class="subnav-link">Overview & Concepts</a>
-        <a href="index.html#why-defederate" data-spy="why-defederate" class="subnav-link">Why Defederate</a>
-        <a href="comparison.html#matrix" data-spy="comparison-matrix" class="subnav-link">Compare Options</a>
-        <a href="comparison.html#estimator" data-spy="estimator" class="subnav-link">Savings Estimator</a>
-        <a href="process.html" data-spy="process" class="subnav-link active">5-Step Process</a>
-        <a href="services.html" data-spy="all-services" class="subnav-link">Additional Services</a>
-        <a href="faq.html" data-spy="faq" class="subnav-link">FAQ</a>
-      </div>
-
-      <div class="subnav-actions">
-        <button onclick="selectServiceAndScroll('GoDaddy Microsoft 365 — Want to Defederate')" class="btn btn-primary btn-sm">
-          Book Assessment
-        </button>
-        <a href="comparison.html#matrix" class="btn btn-secondary btn-sm">
-          Compare vs. Migration
-        </a>
-      </div>
+  <header class="hero">
+    <div class="container">
+      <h1 class="display">5-Step Process</h1>
+      <p style="color: var(--ink-muted); margin-top: var(--space-3); max-width: 60ch;">Professional Microsoft 365 cloud architecture and defederation services.</p>
     </div>
-  </nav>
+  </header>
 
-  <main>
+<main>
 
     <!-- Architecture Explorer Section (at top of process page) -->
     <section class="section" aria-labelledby="arch-title">
@@ -293,104 +674,16 @@
 
   </main>
 
-  <!-- Footer -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand space-y-3">
-          <a href="index.html" class="footer-logo" aria-label="LDC Support Home">
-            <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A"/>
-              <path d="M32 10L49 17.5V30.5C49 42.3 41.7 52.3 32 55.6C22.3 52.3 15 42.3 15 30.5V17.5L32 10Z" fill="#0067B8"/>
-              <rect x="22.5" y="22.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
-              <rect x="33.5" y="20.5" width="8.5" height="8.5" rx="2" fill="#10B981"/>
-              <rect x="22.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF" fill-opacity="0.88"/>
-              <rect x="33.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
-              <circle cx="46.5" cy="15.5" r="3" fill="#10B981"/>
-            </svg>
-            <span>LDC <span class="text-ms-blue">Support</span></span>
-          </a>
-          <p class="leading-relaxed">
-            Independent GoDaddy Microsoft 365 Defederation, Entra ID security, Intune endpoint management, and cloud administration consultancy serving US businesses.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">GoDaddy Defederation</h4>
-          <ul class="footer-links space-y-2.5">
-            <li><a href="index.html#overview">What is a Microsoft 365 Tenant?</a></li>
-            <li><a href="index.html#overview">What is GoDaddy Defederation?</a></li>
-            <li><a href="index.html#why-defederate">6 Benefits of Defederating</a></li>
-            <li><a href="comparison.html#matrix">Defederation vs. Full Migration</a></li>
-            <li><a href="comparison.html#estimator">US License Savings Estimator</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Microsoft 365 Services</h4>
-          <ul class="footer-links space-y-2.5">
-            <li><a href="services.html">Tenant Health Check & Security Audit</a></li>
-            <li><a href="services.html">Microsoft Entra ID & Conditional Access</a></li>
-            <li><a href="services.html">Microsoft Intune & Endpoint Security</a></li>
-            <li><a href="services.html">Google Workspace / Exchange Migrations</a></li>
-            <li><a href="services.html">Ongoing M365 Managed Support</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Support & Governance</h4>
-          <ul class="footer-links space-y-2.5">
-            <li><a href="faq.html">Frequently Asked Questions</a></li>
-            <li><a href="contact.html">Request Eligibility Check</a></li>
-            <li><button onclick="openPrivacyModal()" class="hover:underline hover:text-ms-ink text-left w-full p-0 font-inherit bg-transparent">Privacy Policy & Security Notice</button></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>
-          <strong>Trademark & Independence Notice:</strong> Services are provided by LDC Support, an independent Microsoft 365 & IT consultancy. Microsoft, Microsoft 365, Office 365, Microsoft Entra, Microsoft Intune, Exchange Online, SharePoint, OneDrive, and Microsoft Defender are trademarks of Microsoft Corporation. GoDaddy is a registered trademark of GoDaddy Operating Company, LLC. LDC Support is not affiliated with or endorsed by GoDaddy or Microsoft Corporation.
-        </p>
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="footer-lang flex items-center gap-2">
-            <span data-lucide="globe" class="w-4 h-4"></span>
-            <span>English (United States)</span>
-          </div>
-          <div class="footer-legal flex flex-wrap items-center gap-5">
-            <button onclick="openPrivacyModal()" class="hover:underline hover:text-ms-ink">Privacy & Data Handling</button>
-            <a href="contact.html" class="hover:underline hover:text-ms-ink">Contact LDC Support</a>
-            <span>&copy; LDC Support 2026</span>
-          </div>
-        </div>
-      </div>
+<footer class="footer" role="contentinfo">
+    <div class="container" style="max-width: var(--max-width);">
+      <p><strong>Data sources:</strong> Pricing from GoDaddy official product pages and Microsoft 365 Business price lists (2025). Renewal rates based on GoDaddy standard pricing after promotional period.</p>
+      <ul class="sources-list">
+        <li><a href="https://www.godaddy.com/business/office-365" target="_blank" rel="noopener">GoDaddy Microsoft 365 pricing</a></li>
+        <li><a href="https://pricetimeline.com/data/price/microsoft-365-business" target="_blank" rel="noopener">Microsoft 365 Business price history</a></li>
+        <li><a href="https://www.cloudnuro.ai/blog/microsoft-365-pricing-guide-2025" target="_blank" rel="noopener">CloudNuro 2025 pricing guide</a></li>
+      </ul>
+      <p style="margin-top: var(--space-4);">This calculator provides estimates. Confirm current pricing with Microsoft or a licensing specialist before making purchasing decisions.</p>
     </div>
   </footer>
-
-  <!-- Privacy Modal -->
-  <div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="modal-title" class="modal-title">
-          <span data-lucide="lock" class="w-5 h-5 text-ms-blue"></span>
-          <span>LDC Support — Privacy Policy & Security Notice</span>
-        </h3>
-        <button onclick="closePrivacyModal()" class="modal-close" aria-label="Close modal">
-          <span data-lucide="x" class="w-4 h-4"></span>
-        </button>
-      </div>
-      <div class="modal-body text-xs sm:text-sm text-ms-muted space-y-3 leading-relaxed">
-        <p><strong class="text-ms-ink">1. Information LDC Support Collects:</strong> When you request a GoDaddy Defederation eligibility check or Microsoft 365 consultation, LDC Support collects your name, business email, company name, user count, and project description.</p>
-        <p><strong class="text-ms-ink">2. How Your Information is Used:</strong> We use your details solely to evaluate your technical scope and provide a consultation or fixed-price quote. LDC Support never sells, rents, or shares your information with third-party marketers.</p>
-        <p><strong class="text-ms-ink">3. Strict Credential Security:</strong> LDC Support operates on least-privilege access principles. Never submit passwords, Multi-Factor Authentication (MFA) codes, or recovery tokens through web forms.</p>
-      </div>
-      <div class="modal-footer text-right">
-        <button onclick="closePrivacyModal()" class="btn btn-primary btn-sm">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script src="js/main.js"></script>
 </body>
 </html>
