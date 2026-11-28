@@ -142,8 +142,38 @@
       background-size: 64px 64px;
       mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 72%);
       -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 72%);
-      opacity: 0.5;
+      opacity: 0.45;
+      animation: gridShift 20s linear infinite;
     }
+    @keyframes gridShift {
+      0% { background-position: 0 0; }
+      100% { background-position: 128px 128px; }
+    }
+
+    .hero-nodes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .hero-node {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0, 180, 160, 0.06);
+      border: 1px solid rgba(0, 180, 160, 0.14);
+      animation: floatNode 14s ease-in-out infinite;
+    }
+    .hero-node:nth-child(1) { width: 260px; height: 260px; top: -60px; left: -60px; animation-delay: 0s; }
+    .hero-node:nth-child(2) { width: 180px; height: 180px; top: 15%; right: 8%; animation-delay: -5s; }
+    .hero-node:nth-child(3) { width: 320px; height: 320px; bottom: -100px; left: 40%; animation-delay: -10s; }
+    .hero-node:nth-child(4) { width: 140px; height: 140px; bottom: 20%; right: -40px; animation-delay: -12s; }
+    @keyframes floatNode {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+      33% { transform: translate(24px, -18px) scale(1.06); opacity: 0.85; }
+      66% { transform: translate(-16px, 14px) scale(0.94); opacity: 0.5; }
+    }
+
     .hero > .container { position: relative; z-index: 1; }
 
     .hero-grid {
@@ -341,6 +371,12 @@
 </head>
 <body>
   <header class="hero" role="banner">
+    <div class="hero-nodes" aria-hidden="true">
+      <span class="hero-node"></span>
+      <span class="hero-node"></span>
+      <span class="hero-node"></span>
+      <span class="hero-node"></span>
+    </div>
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
