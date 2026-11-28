@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frequently asked questions about GoDaddy Microsoft 365 defederation, tenant architecture, data migration, and security hardening.">
+  <title>FAQ — LDC Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Utility Header -->
+  <header class="navbar" role="banner">
+    <div class="container navbar-inner">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="index.html" class="navbar-brand" aria-label="LDC Support Home">
+          <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A"/>
+            <path d="M32 10L49 17.5V30.5C49 42.3 41.7 52.3 32 55.6C22.3 52.3 15 42.3 15 30.5V17.5L32 10Z" fill="#0067B8"/>
+            <rect x="22.5" y="22.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
+            <rect x="33.5" y="20.5" width="8.5" height="8.5" rx="2" fill="#10B981"/>
+            <rect x="22.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF" fill-opacity="0.88"/>
+            <rect x="33.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
+            <circle cx="46.5" cy="15.5" r="3" fill="#10B981"/>
+          </svg>
+          <span>LDC <span class="text-ms-blue">Support</span></span>
+        </a>
+        <span class="navbar-divider" aria-hidden="true"></span>
+        <a href="index.html#overview" class="hidden md:inline-block text-sm font-semibold text-ms-ink hover:text-ms-blue transition-colors whitespace-nowrap">
+          GoDaddy Microsoft 365 Defederation
+        </a>
+      </div>
+
+      <div class="navbar-utility flex items-center gap-3 sm:gap-5 shrink-0">
+        <span class="navbar-badge hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-ms-muted">
+          <span class="dot" aria-hidden="true"></span>
+          US SMB Cloud Practice • 10+ Yrs Experience
+        </span>
+
+        <a href="comparison.html#estimator" class="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ms-ink hover:text-ms-blue px-3 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">
+          <span data-lucide="calculator" class="w-4 h-4 text-ms-blue"></span>
+          <span>Savings Estimator</span>
+        </a>
+
+        <button onclick="selectServiceAndScroll('GoDaddy Microsoft 365 — Want to Defederate')" class="btn btn-primary btn-sm inline-flex items-center gap-1.5">
+          <span>Check Eligibility</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Sub-navigation -->
+  <nav class="subnav" aria-label="Page sections">
+    <div class="container subnav-inner">
+      <div class="subnav-links no-scrollbar">
+        <a href="index.html#overview" data-spy="overview" class="subnav-link">Overview & Concepts</a>
+        <a href="index.html#why-defederate" data-spy="why-defederate" class="subnav-link">Why Defederate</a>
+        <a href="comparison.html#matrix" data-spy="comparison-matrix" class="subnav-link">Compare Options</a>
+        <a href="comparison.html#estimator" data-spy="estimator" class="subnav-link">Savings Estimator</a>
+        <a href="process.html" data-spy="process" class="subnav-link">5-Step Process</a>
+        <a href="services.html" data-spy="all-services" class="subnav-link">Additional Services</a>
+        <a href="faq.html" data-spy="faq" class="subnav-link active">FAQ</a>
+      </div>
+
+      <div class="subnav-actions">
+        <button onclick="selectServiceAndScroll('GoDaddy Microsoft 365 — Want to Defederate')" class="btn btn-primary btn-sm">
+          Book Assessment
+        </button>
+        <a href="comparison.html#matrix" class="btn btn-secondary btn-sm">
+          Compare vs. Migration
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq-header">
+          <div>
+            <span class="section-eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+            <h2 id="faq-title" class="section-title" style="text-align: left;">
+              GoDaddy Defederation & Microsoft 365 FAQ
+            </h2>
+          </div>
+          <div class="faq-controls">
+            <button type="button" onclick="expandAllFAQs(true)" class="faq-control-btn">Expand all</button>
+            <span class="faq-divider">|</span>
+            <button type="button" onclick="expandAllFAQs(false)" class="faq-control-btn">Collapse all</button>
+          </div>
+        </div>
+
+        <div class="faq-accordion" id="faq-accordion" role="region" aria-label="Frequently asked questions">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand space-y-3">
+          <a href="index.html" class="footer-logo" aria-label="LDC Support Home">
+            <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A"/>
+              <path d="M32 10L49 17.5V30.5C49 42.3 41.7 52.3 32 55.6C22.3 52.3 15 42.3 15 30.5V17.5L32 10Z" fill="#0067B8"/>
+              <rect x="22.5" y="22.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
+              <rect x="33.5" y="20.5" width="8.5" height="8.5" rx="2" fill="#10B981"/>
+              <rect x="22.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF" fill-opacity="0.88"/>
+              <rect x="33.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
+              <circle cx="46.5" cy="15.5" r="3" fill="#10B981"/>
+            </svg>
+            <span>LDC <span class="text-ms-blue">Support</span></span>
+          </a>
+          <p class="leading-relaxed">
+            Independent GoDaddy Microsoft 365 Defederation, Entra ID security, Intune endpoint management, and cloud administration consultancy serving US businesses.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">GoDaddy Defederation</h4>
+          <ul class="footer-links space-y-2.5">
+            <li><a href="index.html#overview">What is a Microsoft 365 Tenant?</a></li>
+            <li><a href="index.html#overview">What is GoDaddy Defederation?</a></li>
+            <li><a href="index.html#why-defederate">6 Benefits of Defederating</a></li>
+            <li><a href="comparison.html#matrix">Defederation vs. Full Migration</a></li>
+            <li><a href="comparison.html#estimator">US License Savings Estimator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Microsoft 365 Services</h4>
+          <ul class="footer-links space-y-2.5">
+            <li><a href="services.html">Tenant Health Check & Security Audit</a></li>
+            <li><a href="services.html">Microsoft Entra ID & Conditional Access</a></li>
+            <li><a href="services.html">Microsoft Intune & Endpoint Security</a></li>
+            <li><a href="services.html">Google Workspace / Exchange Migrations</a></li>
+            <li><a href="services.html">Ongoing M365 Managed Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Support & Governance</h4>
+          <ul class="footer-links space-y-2.5">
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+            <li><a href="contact.html">Request Eligibility Check</a></li>
+            <li><button onclick="openPrivacyModal()" class="hover:underline hover:text-ms-ink text-left w-full p-0 font-inherit bg-transparent">Privacy Policy & Security Notice</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          <strong>Trademark & Independence Notice:</strong> Services are provided by LDC Support, an independent Microsoft 365 & IT consultancy. Microsoft, Microsoft 365, Office 365, Microsoft Entra, Microsoft Intune, Exchange Online, SharePoint, OneDrive, and Microsoft Defender are trademarks of Microsoft Corporation. GoDaddy is a registered trademark of GoDaddy Operating Company, LLC. LDC Support is not affiliated with or endorsed by GoDaddy or Microsoft Corporation.
+        </p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="footer-lang flex items-center gap-2">
+            <span data-lucide="globe" class="w-4 h-4"></span>
+            <span>English (United States)</span>
+          </div>
+          <div class="footer-legal flex flex-wrap items-center gap-5">
+            <button onclick="openPrivacyModal()" class="hover:underline hover:text-ms-ink">Privacy & Data Handling</button>
+            <a href="contact.html" class="hover:underline hover:text-ms-ink">Contact LDC Support</a>
+            <span>&copy; LDC Support 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Modal -->
+  <div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">
+          <span data-lucide="lock" class="w-5 h-5 text-ms-blue"></span>
+          <span>LDC Support — Privacy Policy & Security Notice</span>
+        </h3>
+        <button onclick="closePrivacyModal()" class="modal-close" aria-label="Close modal">
+          <span data-lucide="x" class="w-4 h-4"></span>
+        </button>
+      </div>
+      <div class="modal-body text-xs sm:text-sm text-ms-muted space-y-3 leading-relaxed">
+        <p><strong class="text-ms-ink">1. Information LDC Support Collects:</strong> When you request a GoDaddy Defederation eligibility check or Microsoft 365 consultation, LDC Support collects your name, business email, company name, user count, and project description.</p>
+        <p><strong class="text-ms-ink">2. How Your Information is Used:</strong> We use your details solely to evaluate your technical scope and provide a consultation or fixed-price quote. LDC Support never sells, rents, or shares your information with third-party marketers.</p>
+        <p><strong class="text-ms-ink">3. Strict Credential Security:</strong> LDC Support operates on least-privilege access principles. Never submit passwords, Multi-Factor Authentication (MFA) codes, or recovery tokens through web forms.</p>
+      </div>
+      <div class="modal-footer text-right">
+        <button onclick="closePrivacyModal()" class="btn btn-primary btn-sm">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

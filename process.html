@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LDC Support's 5-step GoDaddy defederation workflow — controlled execution with zero licensing gaps and smooth employee transition.">
+  <title>5-Step Process — LDC Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Utility Header -->
+  <header class="navbar" role="banner">
+    <div class="container navbar-inner">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="index.html" class="navbar-brand" aria-label="LDC Support Home">
+          <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A"/>
+            <path d="M32 10L49 17.5V30.5C49 42.3 41.7 52.3 32 55.6C22.3 52.3 15 42.3 15 30.5V17.5L32 10Z" fill="#0067B8"/>
+            <rect x="22.5" y="22.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
+            <rect x="33.5" y="20.5" width="8.5" height="8.5" rx="2" fill="#10B981"/>
+            <rect x="22.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF" fill-opacity="0.88"/>
+            <rect x="33.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
+            <circle cx="46.5" cy="15.5" r="3" fill="#10B981"/>
+          </svg>
+          <span>LDC <span class="text-ms-blue">Support</span></span>
+        </a>
+        <span class="navbar-divider" aria-hidden="true"></span>
+        <a href="index.html#overview" class="hidden md:inline-block text-sm font-semibold text-ms-ink hover:text-ms-blue transition-colors whitespace-nowrap">
+          GoDaddy Microsoft 365 Defederation
+        </a>
+      </div>
+
+      <div class="navbar-utility flex items-center gap-3 sm:gap-5 shrink-0">
+        <span class="navbar-badge hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-ms-muted">
+          <span class="dot" aria-hidden="true"></span>
+          US SMB Cloud Practice • 10+ Yrs Experience
+        </span>
+
+        <a href="comparison.html#estimator" class="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ms-ink hover:text-ms-blue px-3 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">
+          <span data-lucide="calculator" class="w-4 h-4 text-ms-blue"></span>
+          <span>Savings Estimator</span>
+        </a>
+
+        <button onclick="selectServiceAndScroll('GoDaddy Microsoft 365 — Want to Defederate')" class="btn btn-primary btn-sm inline-flex items-center gap-1.5">
+          <span>Check Eligibility</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Sub-navigation -->
+  <nav class="subnav" aria-label="Page sections">
+    <div class="container subnav-inner">
+      <div class="subnav-links no-scrollbar">
+        <a href="index.html#overview" data-spy="overview" class="subnav-link">Overview & Concepts</a>
+        <a href="index.html#why-defederate" data-spy="why-defederate" class="subnav-link">Why Defederate</a>
+        <a href="comparison.html#matrix" data-spy="comparison-matrix" class="subnav-link">Compare Options</a>
+        <a href="comparison.html#estimator" data-spy="estimator" class="subnav-link">Savings Estimator</a>
+        <a href="process.html" data-spy="process" class="subnav-link active">5-Step Process</a>
+        <a href="services.html" data-spy="all-services" class="subnav-link">Additional Services</a>
+        <a href="faq.html" data-spy="faq" class="subnav-link">FAQ</a>
+      </div>
+
+      <div class="subnav-actions">
+        <button onclick="selectServiceAndScroll('GoDaddy Microsoft 365 — Want to Defederate')" class="btn btn-primary btn-sm">
+          Book Assessment
+        </button>
+        <a href="comparison.html#matrix" class="btn btn-secondary btn-sm">
+          Compare vs. Migration
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Architecture Explorer Section (at top of process page) -->
+    <section class="section" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="section-header" style="max-width: 48rem; margin-bottom: var(--space-10);">
+          <span class="section-eyebrow section-eyebrow-blue">INTERACTIVE • TENANT ARCHITECTURE</span>
+          <h2 id="arch-title" class="section-title">
+            Visualize the difference: GoDaddy Federated vs. Direct Microsoft
+          </h2>
+          <p class="section-desc">
+            Toggle between your current locked state and the unlocked direct state to see exactly what changes after defederation.
+          </p>
+        </div>
+
+        <div class="arch-card">
+          <div class="arch-header">
+            <div class="arch-header-title">
+              <span data-lucide="layers" class="w-4 h-4 text-ms-blue"></span>
+              <span>Tenant Architecture Preview</span>
+            </div>
+            <span id="arch-state-pill" class="arch-state-pill arch-state-locked">GoDaddy Locked</span>
+          </div>
+
+          <div class="arch-body">
+            <div class="arch-switcher">
+              <button id="btn-arch-godaddy" class="arch-switch-btn active" onclick="switchArchitectureView('godaddy')">
+                1. GoDaddy Federated
+              </button>
+              <button id="btn-arch-direct" class="arch-switch-btn" onclick="switchArchitectureView('direct')">
+                2. Direct Microsoft
+              </button>
+            </div>
+
+            <div class="arch-layers">
+              <div id="arch-card-login" class="arch-layer amber">
+                <div class="arch-layer-header">
+                  <span id="arch-label-login" class="arch-layer-label amber">Layer 1 • Sign-In & Identity</span>
+                  <span data-lucide="lock" id="arch-icon-login" class="arch-layer-icon amber w-4 h-4"></span>
+                </div>
+                <p id="arch-text-login" class="arch-layer-title">Redirected to GoDaddy Login (sso.godaddy.com)</p>
+                <p id="arch-sub-login" class="arch-layer-desc">GoDaddy intercepts user authentication, blocking native Microsoft Entra Conditional Access and granular MFA rules.</p>
+              </div>
+
+              <div class="arch-layer-divider">
+                <span data-lucide="arrow-down" class="w-4 h-4 text-slate-400"></span>
+              </div>
+
+              <div id="arch-card-admin" class="arch-layer rose">
+                <div class="arch-layer-header">
+                  <span id="arch-label-admin" class="arch-layer-label rose">Layer 2 • Admin Portal & Billing</span>
+                  <span data-lucide="ban" id="arch-icon-admin" class="arch-layer-icon rose w-4 h-4"></span>
+                </div>
+                <p id="arch-text-admin" class="arch-layer-title">Hijacked by GoDaddy Reseller Portal</p>
+                <p id="arch-sub-admin" class="arch-layer-desc">Opening admin.microsoft.com bounces back to GoDaddy's simplified dashboard with higher renewal markups.</p>
+              </div>
+
+              <div class="arch-layer-divider">
+                <span data-lucide="arrow-down" class="w-4 h-4 text-slate-400"></span>
+              </div>
+
+              <div class="arch-layer blue">
+                <div class="arch-layer-header">
+                  <span class="arch-layer-label blue">Layer 3 • Your Real Microsoft 365 Tenant</span>
+                  <span class="text-[10px] font-bold bg-ms-green-tint text-ms-green px-2 py-0.5 rounded-full">100% Intact Both Ways</span>
+                </div>
+                <p class="arch-layer-title">Existing Mailboxes, Teams, OneDrive & SharePoint</p>
+                <p id="arch-sub-tenant" class="arch-layer-desc">Already hosted on Microsoft servers (<code class="text-[11px]">netorgft...onmicrosoft.com</code>), simply trapped behind GoDaddy's wrapper.</p>
+              </div>
+            </div>
+
+            <div class="arch-footer">
+              <span id="arch-footer-hint" class="arch-footer-hint">Compare with Direct Microsoft state:</span>
+              <button onclick="switchArchitectureView('direct')" id="arch-quick-toggle" class="arch-quick-toggle">
+                <span>Preview Direct State</span>
+                <span data-lucide="chevron-right" class="w-3.5 h-3.5"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Step Process Section -->
+    <section id="process" class="section" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">HOW IT WORKS • CONTROLLED EXECUTION</span>
+          <h2 id="process-title" class="section-title">
+            Our 5-step GoDaddy defederation workflow
+          </h2>
+          <p class="section-desc">
+            Every step is sequenced to prevent licensing gaps and ensure a smooth transition for your employees.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <!-- Step 1 -->
+          <div class="process-step">
+            <div>
+              <span class="step-number">01 / DISCOVERY</span>
+              <h3 class="step-title">Read-Only Tenant Check</h3>
+              <p class="step-desc">
+                Verify your underlying <code class="text-xs">netorg</code> tenant ID, domains, active licenses, shared mailboxes, and GoDaddy renewal dates.
+              </p>
+            </div>
+            <span class="step-footer">Zero production impact</span>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="process-step">
+            <div>
+              <span class="step-number">02 / PREPARATION</span>
+              <h3 class="step-title">Pre-Stage Direct Licenses</h3>
+              <p class="step-desc">
+                Stage direct Microsoft 365 licenses inside your tenant <em>before</em> disconnecting GoDaddy so mailboxes never lose service.
+              </p>
+            </div>
+            <span class="step-footer">Seamless license overlap</span>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="process-step">
+            <div>
+              <span class="step-number">03 / CUTOVER</span>
+              <h3 class="step-title">Remove Federation Lock</h3>
+              <p class="step-desc">
+                During an agreed evening or weekend window, switch your domain from GoDaddy Federated to Native Microsoft Managed.
+              </p>
+            </div>
+            <span class="step-footer">Unlocks admin.microsoft.com</span>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="process-step">
+            <div>
+              <span class="step-number">04 / HARDENING</span>
+              <h3 class="step-title">MFA & Reseller Cleanup</h3>
+              <p class="step-desc">
+                Configure native Entra ID passwords, MFA, and revoke GoDaddy's delegated administrator access relationships.
+              </p>
+            </div>
+            <span class="step-footer">Removes GoDaddy roles</span>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="process-step highlight">
+            <div>
+              <span class="step-number">05 / HANDOVER</span>
+              <h3 class="step-title">Cancel GoDaddy & Handover</h3>
+              <p class="step-desc">
+                Safely cancel old GoDaddy M365 billing once direct licenses are verified, with complete Global Admin documentation.
+              </p>
+            </div>
+            <span class="step-footer">100% independent tenant</span>
+          </div>
+        </div>
+
+        <!-- Process Detail Cards (mobile expanded view) -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12" style="display: none;" id="process-detail-cards">
+          <div class="card-fluent">
+            <h3 class="card-title">01 — Discovery: Read-Only Assessment</h3>
+            <p class="card-desc mt-4">We connect read-only to your tenant to capture the complete picture: federation status, domain configuration, license inventory, shared mailbox count, and GoDaddy renewal timeline. No changes are made—this is purely informational and takes under an hour.</p>
+            <ul class="feature-list text-xs sm:text-sm text-ms-slate mt-4">
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Tenant ID & federation status</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>All domains & DNS records</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>License types & quantities</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Shared mailboxes & aliases</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>GoDaddy renewal dates</span></li>
+            </ul>
+          </div>
+          <div class="card-fluent">
+            <h3 class="card-title">02 — Preparation: License Pre-Staging</h3>
+            <p class="card-desc mt-4">Before any cutover, we provision direct Microsoft 365 licenses (Business Basic / Standard / Premium / Exchange Plan 1) directly into your existing tenant. This creates license overlap—your users keep working on GoDaddy licenses while the new direct licenses sit ready to activate.</p>
+            <ul class="feature-list text-xs sm:text-sm text-ms-slate mt-4">
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Purchase via Microsoft or US CSP</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Assign to all active users</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Verify license activation</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Zero service interruption</span></li>
+            </ul>
+          </div>
+          <div class="card-fluent">
+            <h3 class="card-title">03 — Cutover: Federation Removal</h3>
+            <p class="card-desc mt-4">During a scheduled 15–30 minute window (evening or weekend), we remove the GoDaddy identity federation from your tenant domains. Microsoft immediately takes over authentication. MX records and mail flow are untouched—incoming email continues uninterrupted.</p>
+            <ul class="feature-list text-xs sm:text-sm text-ms-slate mt-4">
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Scheduled off-hours window</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Domain authentication switches</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>MX records unchanged</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Users sign in with new password</span></li>
+            </ul>
+          </div>
+          <div class="card-fluent">
+            <h3 class="card-title">04 — Hardening: Security Configuration</h3>
+            <p class="card-desc mt-4">With the federation removed, we configure native Microsoft Entra ID security: per-user MFA enforcement, Conditional Access policies (geo-fencing, device compliance), Intune enrollment baselines, and removal of GoDaddy's delegated admin roles.</p>
+            <ul class="feature-list text-xs sm:text-sm text-ms-slate mt-4">
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Native MFA enforcement</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Conditional Access policies</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Intune device baselines</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-blue" data-lucide="check" class="w-4 h-4 shrink-0 mt-1"></span><span>Revoke GoDaddy admin roles</span></li>
+            </ul>
+          </div>
+          <div class="card-fluent">
+            <h3 class="card-title">05 — Handover: GoDaddy Cancellation</h3>
+            <p class="card-desc mt-4">Once direct licenses are verified and security hardening is complete, we guide you through canceling the GoDaddy M365 subscription. You receive full Global Admin documentation, license inventory, and ongoing support options.</p>
+            <ul class="feature-list text-xs sm:text-sm text-ms-slate mt-4">
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-green" data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></span><span>Cancel GoDaddy M365 billing</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-green" data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></span><span>Global Admin credentials delivered</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-green" data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></span><span>Complete documentation package</span></li>
+              <li class="feature-list-item flex items-start gap-2.5"><span class="icon icon-green" data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></span><span>Optional managed support retainer</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand space-y-3">
+          <a href="index.html" class="footer-logo" aria-label="LDC Support Home">
+            <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A"/>
+              <path d="M32 10L49 17.5V30.5C49 42.3 41.7 52.3 32 55.6C22.3 52.3 15 42.3 15 30.5V17.5L32 10Z" fill="#0067B8"/>
+              <rect x="22.5" y="22.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
+              <rect x="33.5" y="20.5" width="8.5" height="8.5" rx="2" fill="#10B981"/>
+              <rect x="22.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF" fill-opacity="0.88"/>
+              <rect x="33.5" y="33.5" width="8" height="8" rx="1.75" fill="#FFFFFF"/>
+              <circle cx="46.5" cy="15.5" r="3" fill="#10B981"/>
+            </svg>
+            <span>LDC <span class="text-ms-blue">Support</span></span>
+          </a>
+          <p class="leading-relaxed">
+            Independent GoDaddy Microsoft 365 Defederation, Entra ID security, Intune endpoint management, and cloud administration consultancy serving US businesses.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">GoDaddy Defederation</h4>
+          <ul class="footer-links space-y-2.5">
+            <li><a href="index.html#overview">What is a Microsoft 365 Tenant?</a></li>
+            <li><a href="index.html#overview">What is GoDaddy Defederation?</a></li>
+            <li><a href="index.html#why-defederate">6 Benefits of Defederating</a></li>
+            <li><a href="comparison.html#matrix">Defederation vs. Full Migration</a></li>
+            <li><a href="comparison.html#estimator">US License Savings Estimator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Microsoft 365 Services</h4>
+          <ul class="footer-links space-y-2.5">
+            <li><a href="services.html">Tenant Health Check & Security Audit</a></li>
+            <li><a href="services.html">Microsoft Entra ID & Conditional Access</a></li>
+            <li><a href="services.html">Microsoft Intune & Endpoint Security</a></li>
+            <li><a href="services.html">Google Workspace / Exchange Migrations</a></li>
+            <li><a href="services.html">Ongoing M365 Managed Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Support & Governance</h4>
+          <ul class="footer-links space-y-2.5">
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="contact.html">Request Eligibility Check</a></li>
+            <li><button onclick="openPrivacyModal()" class="hover:underline hover:text-ms-ink text-left w-full p-0 font-inherit bg-transparent">Privacy Policy & Security Notice</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          <strong>Trademark & Independence Notice:</strong> Services are provided by LDC Support, an independent Microsoft 365 & IT consultancy. Microsoft, Microsoft 365, Office 365, Microsoft Entra, Microsoft Intune, Exchange Online, SharePoint, OneDrive, and Microsoft Defender are trademarks of Microsoft Corporation. GoDaddy is a registered trademark of GoDaddy Operating Company, LLC. LDC Support is not affiliated with or endorsed by GoDaddy or Microsoft Corporation.
+        </p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="footer-lang flex items-center gap-2">
+            <span data-lucide="globe" class="w-4 h-4"></span>
+            <span>English (United States)</span>
+          </div>
+          <div class="footer-legal flex flex-wrap items-center gap-5">
+            <button onclick="openPrivacyModal()" class="hover:underline hover:text-ms-ink">Privacy & Data Handling</button>
+            <a href="contact.html" class="hover:underline hover:text-ms-ink">Contact LDC Support</a>
+            <span>&copy; LDC Support 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Modal -->
+  <div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">
+          <span data-lucide="lock" class="w-5 h-5 text-ms-blue"></span>
+          <span>LDC Support — Privacy Policy & Security Notice</span>
+        </h3>
+        <button onclick="closePrivacyModal()" class="modal-close" aria-label="Close modal">
+          <span data-lucide="x" class="w-4 h-4"></span>
+        </button>
+      </div>
+      <div class="modal-body text-xs sm:text-sm text-ms-muted space-y-3 leading-relaxed">
+        <p><strong class="text-ms-ink">1. Information LDC Support Collects:</strong> When you request a GoDaddy Defederation eligibility check or Microsoft 365 consultation, LDC Support collects your name, business email, company name, user count, and project description.</p>
+        <p><strong class="text-ms-ink">2. How Your Information is Used:</strong> We use your details solely to evaluate your technical scope and provide a consultation or fixed-price quote. LDC Support never sells, rents, or shares your information with third-party marketers.</p>
+        <p><strong class="text-ms-ink">3. Strict Credential Security:</strong> LDC Support operates on least-privilege access principles. Never submit passwords, Multi-Factor Authentication (MFA) codes, or recovery tokens through web forms.</p>
+      </div>
+      <div class="modal-footer text-right">
+        <button onclick="closePrivacyModal()" class="btn btn-primary btn-sm">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
